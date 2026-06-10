@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Magical Spell Generator</title>
+    <style>
+      body {
+        background-color: #022333;
+        text-align: center;
+      }
+      h1 {
+        color: white;
+      }
+      h3 {
+        color: white;
+      }
+      #spellArea {
+        background-color: white;
+        width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        align-content: center;
+      }
+      #generateButton {
+        background-color: rgb(100, 198, 234);
+        padding: 10px;
+        border-radius: 10px;
+      }
+      #resetButton {
+        background-color: rgb(100, 198, 234);
+        padding: 10px;
+        border-radius: 10px;
+      }
+      #ingredientsList {
+        color: white;
+        padding: 10px;
+        text-decoration: none;
+        list-style-type: none;
+        text-align: center;
+        text-shadow: #022333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to the Magical Spell Generator!</h1>
+
+    <div id="spellArea">
+      Click generate spell. Your spell will appear here...
+    </div>
+    <h3>Spells Generated:</h3>
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+    <br />
+
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <script>
+      let spellArea = document.getElementById("spellArea");
+      let generateButton = document.getElementById("generateButton");
+      let resetButton = document.getElementById("resetButton");
+
+      let ingredients = ["Dragon Scale", "Phoenix Feather", "Unicorn Horn"];
+
+      generateButton.addEventListener("click", function () {
+        let count = 3;
+        spellArea.innerHTML = count;
+
+        let timer = setInterval(function () {
+          count--;
+
+          if (count > 0) {
+            spellArea.innerHTML = count;
+          } else {
+            clearInterval(timer);
+
+            let randomNumber = Math.floor(Math.random() * ingredients.length);
+
+            spellArea.innerHTML = ingredients[randomNumber];
+
+            let randomColor =
+              "rgb(" +
+              Math.floor(Math.random() * 256) +
+              "," +
+              Math.floor(Math.random() * 256) +
+              "," +
+              Math.floor(Math.random() * 256) +
+              ")";
+
+            spellArea.style.backgroundColor = randomColor;
+          }
+        }, 1000);
+      });
+
+      resetButton.addEventListener("click", function () {
+        spellArea.innerHTML =
+          "Click generate spell. Your spell will appear here.";
+        spellArea.style.backgroundColor = "white";
+      });
+    </script>
+  </body>
+</html>
